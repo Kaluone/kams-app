@@ -11,7 +11,9 @@ CREATE TABLE public.profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   full_name TEXT NOT NULL,
   email TEXT NOT NULL,
-  role TEXT NOT NULL DEFAULT 'officer'
+  -- Least privilege: any auto-created profile defaults to read-only 'viewer'.
+  -- Admins grant higher roles explicitly via the create-user Edge Function.
+  role TEXT NOT NULL DEFAULT 'viewer'
     CHECK (role IN ('admin', 'officer', 'viewer')),
   department TEXT,
   phone TEXT,
